@@ -1,0 +1,39 @@
+{
+  "name": "moon-phase-status",
+  "displayName": "Moon Phase Status",
+  "description": "Shows moon phase in VS Code status bar",
+  "version": "0.0.1",
+  "publisher": "anek-On-Penke",
+  "engines": { "vscode": "^1.80.0" },
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:moon-phase-status.toggle"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "moon-phase-status.toggle",
+        "title": "Toggle Moon Phase Display"
+      }
+    ],
+    "configuration": {
+      "title": "Moon Phase Status",
+      "properties": {
+        "moonPhaseStatus.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show or hide moon phase in status bar"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "eslint": "^8.0.0"
+  }
+}
